@@ -1,18 +1,19 @@
 import AddMovieForm from "@/components/movieform";
 import MovieItem from "@/components/movieItem";
-import { supabase } from "@/lib/supabase/client";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { redirect } from "next/navigation"
 
 export default async function Home() {
   const supabase = await createSupabaseServer()
 
-  const {data: {user},} = await supabase.auth.getUser()
+  const {data: {user}} = await supabase.auth.getUser()
+
   if(!user){
     redirect("/login")
   }
 
-  
+
+
   const {data : movies, error} = await supabase
    .from("movies")
    .select("*")
